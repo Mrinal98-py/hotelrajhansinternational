@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
-  Images,
 } from "lucide-react";
 
 export interface GalleryPhoto {
@@ -267,9 +266,6 @@ export default function GalleryClient() {
       ? GALLERY_PHOTOS
       : GALLERY_PHOTOS.filter((p) => p.category === activeFilter);
 
-  const activeTabLabel =
-    FILTER_TABS.find((t) => t.id === activeFilter)?.label || "All Photos";
-
   const handleFilterChange = (tabId: string) => {
     setActiveFilter(tabId);
     setSelectedPhotoIndex(null);
@@ -320,7 +316,7 @@ export default function GalleryClient() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
       {/* Category Filter Bar */}
-      <div className="mb-8 space-y-4">
+      <div className="mb-8">
         <div className="flex flex-wrap items-center justify-center gap-2">
           {FILTER_TABS.map((tab) => {
             const isActive = activeFilter === tab.id;
@@ -353,31 +349,6 @@ export default function GalleryClient() {
               </button>
             );
           })}
-        </div>
-
-        <div className="flex items-center justify-between text-xs text-brown-700 border-b border-brown-900/10 pb-3 px-1">
-          <div className="inline-flex items-center gap-2 font-medium">
-            <Images className="h-3.5 w-3.5 text-brown-600" />
-            <span>
-              Showing <strong className="text-brown-950">{filteredPhotos.length}</strong> of{" "}
-              {GALLERY_PHOTOS.length} photos
-              {activeFilter !== "all" && (
-                <>
-                  {" "}
-                  in <strong className="text-brown-950">{activeTabLabel}</strong>
-                </>
-              )}
-            </span>
-          </div>
-          {activeFilter !== "all" && (
-            <button
-              type="button"
-              onClick={() => handleFilterChange("all")}
-              className="text-xs font-semibold text-brown-800 hover:text-brown-950 underline underline-offset-4 cursor-pointer"
-            >
-              Show all
-            </button>
-          )}
         </div>
       </div>
 

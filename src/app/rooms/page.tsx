@@ -223,6 +223,13 @@ export default async function RoomsPage() {
                         {room.name}
                       </Link>
                     </h2>
+                    <div className="text-right">
+                      <span className="text-xs text-brown-600 font-medium block">Starting from</span>
+                      <span className="font-serif text-xl sm:text-2xl font-bold text-brown-950">
+                        ₹{room.singlePrice.toLocaleString("en-IN")}
+                      </span>
+                      <span className="text-[11px] text-brown-600 block">/ night (excl. tax)</span>
+                    </div>
                   </div>
 
                   <p className="text-xs font-semibold uppercase tracking-wider text-brown-700 mb-3">
@@ -271,7 +278,7 @@ export default async function RoomsPage() {
                       className="px-5 py-2 text-xs font-bold bg-brown-900 hover:bg-brown-800 text-cream rounded-xl shadow-xs transition-colors inline-flex items-center gap-1.5"
                     >
                       <CalendarCheck className="h-3.5 w-3.5 text-gold-400" />
-                      <span>Book Now</span>
+                      <span>Book Stay</span>
                     </Link>
                   </div>
                 </div>
@@ -307,6 +314,18 @@ export default async function RoomsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-brown-900/10 text-brown-900">
+                <tr>
+                  <td className="p-4 font-semibold text-brown-950">Single Occupancy Rate</td>
+                  <td className="p-4">₹3,790 / night</td>
+                  <td className="p-4">₹3,790 / night</td>
+                  <td className="p-4">₹5,190 / night</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-brown-950">Double Occupancy Rate</td>
+                  <td className="p-4">₹4,490 / night</td>
+                  <td className="p-4">₹4,490 / night</td>
+                  <td className="p-4">₹5,190 / night</td>
+                </tr>
                 <tr>
                   <td className="p-4 font-semibold text-brown-950">Bed Type</td>
                   <td className="p-4">Standard Comfort Bed</td>

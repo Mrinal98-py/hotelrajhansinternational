@@ -61,6 +61,11 @@ const SUITE_FAQS = [
       "The Royal Suite provides a dual-room configuration comprising a private master bedroom, an independent living room with sofa seating, two full washrooms, a mini-refrigerator, and personalized room service.",
   },
   {
+    question: "What is the tariff for the Royal Suite?",
+    answer:
+      "The Royal Suite is priced at ₹5,190 per night before taxes. This comprehensive rate includes access to the private living room, bedroom, dual washrooms, and complimentary high-speed Wi-Fi.",
+  },
+  {
     question: "How many guests can stay in the Royal Suite?",
     answer:
       "The suite comfortably accommodates up to 4 guests (2 adults in the king bedroom, with sofa or extra rollaway bed options for additional guests or children).",
@@ -146,13 +151,30 @@ export default async function RoyalSuitePage() {
               </p>
             </div>
 
-            <Link
-              href="/booking?room=royal-suite"
-              className="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-brown-950 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2 shadow-sm shrink-0"
-            >
-              <CalendarCheck className="h-4 w-4" />
-              <span>Book Now</span>
-            </Link>
+            <div className="bg-cream/10 border border-gold-400/30 rounded-2xl p-4 backdrop-blur-md flex items-center gap-6">
+              <div>
+                <span className="text-[10px] uppercase font-mono tracking-wider text-gold-300 block">
+                  Suite Tariff (Excl. Tax)
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-serif text-2xl sm:text-3xl font-bold text-white">
+                    ₹{suitePrice.toLocaleString("en-IN")}
+                  </span>
+                  <span className="text-xs text-cream-soft">/ Suite per night</span>
+                </div>
+                <div className="text-[11px] text-gold-300/80 font-mono">
+                  Up to 4 Guests • 2 Washrooms
+                </div>
+              </div>
+
+              <Link
+                href="/booking?room=royal-suite"
+                className="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-brown-950 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-1.5 shadow-sm"
+              >
+                <CalendarCheck className="h-3.5 w-3.5" />
+                <span>Book Suite</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -306,11 +328,26 @@ export default async function RoyalSuitePage() {
                 Experience the pinnacle of space and comfort in Bhagalpur.
               </p>
 
+              <div className="p-4 bg-white rounded-xl border border-brown-900/10 mb-5 space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-brown-600">Suite Rate:</span>
+                  <span className="font-bold text-brown-950">₹{suitePrice.toLocaleString("en-IN")} / night</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-brown-600">Occupancy:</span>
+                  <span className="font-bold text-brown-950">Up to 4 Guests</span>
+                </div>
+                <div className="flex justify-between text-[11px] text-brown-500 pt-1 border-t border-brown-900/5">
+                  <span>Taxes:</span>
+                  <span>5% GST applicable</span>
+                </div>
+              </div>
+
               <Link
                 href="/booking?room=royal-suite"
                 className="w-full py-3 rounded-xl bg-brown-900 hover:bg-brown-800 text-cream font-bold text-xs uppercase tracking-wider text-center block shadow-sm transition-colors mb-3"
               >
-                Book Now
+                Proceed to Booking
               </Link>
 
               <a
@@ -331,14 +368,14 @@ export default async function RoyalSuitePage() {
                     className="p-3 rounded-xl bg-white border border-brown-900/10 hover:border-gold-400 block transition-colors"
                   >
                     <div className="font-semibold text-xs text-brown-950">AC Executive Room</div>
-                    <div className="text-[11px] text-brown-600">For solo travelers & short trips</div>
+                    <div className="text-[11px] text-brown-600">Starting from ₹3,790 / night</div>
                   </Link>
                   <Link
                     href="/rooms/ac-deluxe"
                     className="p-3 rounded-xl bg-white border border-brown-900/10 hover:border-gold-400 block transition-colors"
                   >
                     <div className="font-semibold text-xs text-brown-950">AC Deluxe Room</div>
-                    <div className="text-[11px] text-brown-600">Pocket-spring comfort & extra space</div>
+                    <div className="text-[11px] text-brown-600">Pocket-spring comfort from ₹3,790 / night</div>
                   </Link>
                 </div>
                 <Link

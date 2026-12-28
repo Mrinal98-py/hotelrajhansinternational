@@ -564,7 +564,7 @@ export default function HomeClient() {
             </div>
             <div className="flex flex-col md:items-end gap-2">
               <p className="text-gold-200/60 text-sm max-w-md font-normal leading-relaxed">
-                Four room categories designed for comfort and convenience.
+                Four room categories. Prices below are per night before taxes.
               </p>
               <Link
                 href="/rooms"
@@ -582,6 +582,9 @@ export default function HomeClient() {
                 key: "standard",
                 image: "/images/standard/Standard001.jpg",
                 fallbackName: "Standard Room",
+                fallbackSingle: 2699,
+                fallbackDouble: 3299,
+                isSuite: false,
                 fallbackDesc: "Comfortable and budget-friendly accommodation designed for solo travelers and couples.",
                 fallbackAmenities: ["Comfort Bed", "Study Table", "Air Conditioning", "LED TV"],
                 exploreHref: "/rooms/standard-room",
@@ -592,6 +595,9 @@ export default function HomeClient() {
                 key: "executive",
                 image: "/images/executive/Room-001.jpg",
                 fallbackName: "Executive Room",
+                fallbackSingle: 3790,
+                fallbackDouble: 4490,
+                isSuite: false,
                 fallbackDesc: "Good for solo travellers and short business trips.",
                 fallbackAmenities: ["Standard Bed", "Study Table", "TV", "A/C"],
                 exploreHref: "/rooms/ac-executive",
@@ -602,6 +608,9 @@ export default function HomeClient() {
                 key: "deluxe",
                 image: "/images/deluxe/Delux001.jpg",
                 fallbackName: "Deluxe Room",
+                fallbackSingle: 3790,
+                fallbackDouble: 4490,
+                isSuite: false,
                 fallbackDesc: "More space and a pocket-spring bed.",
                 fallbackAmenities: ["Pocket Spring Bed", "Study Table", "TV", "A/C"],
                 exploreHref: "/rooms/ac-deluxe",
@@ -612,6 +621,9 @@ export default function HomeClient() {
                 key: "royal",
                 image: "/images/suite/SR001.jpg",
                 fallbackName: "Royal Suite",
+                fallbackSingle: 5190,
+                fallbackDouble: 5190,
+                isSuite: true,
                 fallbackDesc: "Separate bedroom and living room with two washrooms.",
                 fallbackAmenities: ["Bedroom + Living Room", "Double Washroom", "Mini Fridge", "A/C"],
                 exploreHref: "/rooms/royal-suite",
@@ -621,6 +633,8 @@ export default function HomeClient() {
             ].map((card) => {
               const room = roomsData[card.key];
               const name = room?.name || card.fallbackName;
+              const singlePrice = room?.single ?? card.fallbackSingle;
+              const doublePrice = room?.double ?? card.fallbackDouble;
               const description = room?.description || card.fallbackDesc;
               const amenities =
                 room?.amenities && room.amenities.length > 0
@@ -645,9 +659,25 @@ export default function HomeClient() {
 
                   <div className="p-5 flex-grow flex flex-col justify-between gap-5">
                     <div className="space-y-3">
-                      <h3 className="font-serif text-xl text-gold-50 font-medium tracking-wide">
-                        {name}
-                      </h3>
+                      <div className="space-y-1.5">
+                        <h3 className="font-serif text-xl text-gold-50 font-medium tracking-wide leading-tight">
+                          {name}
+                        </h3>
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          <p className="text-gold-300 font-sans text-base font-semibold leading-tight">
+                            ₹{singlePrice.toLocaleString("en-IN")}{" "}
+                            <span className="text-[10px] text-gold-200/50 font-normal">
+                              / {card.isSuite ? "Suite" : "Single"}
+                            </span>
+                          </p>
+                          {!card.isSuite && (
+                            <p className="text-gold-200/70 font-sans text-xs leading-tight">
+                              ₹{doublePrice.toLocaleString("en-IN")}{" "}
+                              <span className="text-[10px] text-gold-200/45 font-normal">/ Double</span>
+                            </p>
+                          )}
+                        </div>
+                      </div>
 
                       <p className="text-gold-200/70 text-xs leading-relaxed line-clamp-2 min-h-[2.5rem]">
                         {description}

@@ -44,13 +44,13 @@ export default function LaundryServicePage() {
               currentUrl="/services/laundry"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-1">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-1">
             Garment Care & Pressing
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3">
             Laundry & Dry Cleaning Services
           </h1>
-          <p className="text-xs sm:text-sm text-cream-soft/80 max-w-xl">
+          <p className="text-xs sm:text-sm text-cream-soft/90 max-w-xl">
             Reliable same-day washing, dry cleaning, and steam pressing so you always look your best.
           </p>
         </div>

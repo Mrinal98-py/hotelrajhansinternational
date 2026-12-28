@@ -139,20 +139,20 @@ export default async function AcExecutivePage() {
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-1">
+              <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-1">
                 Corporate & Solo Comfort
               </span>
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
                 AC Executive Rooms in Bhagalpur
               </h1>
-              <p className="text-xs sm:text-sm text-cream-soft/80 mt-2 max-w-xl">
+              <p className="text-xs sm:text-sm text-cream-soft/90 mt-2 max-w-xl">
                 Ergonomic work desk, climate control, and peaceful hospitality at Kachari Chowk, MG Road.
               </p>
             </div>
 
             <div className="bg-cream/10 border border-gold-400/30 rounded-2xl p-4 backdrop-blur-md flex items-center gap-6">
               <div>
-                <span className="text-[10px] uppercase font-mono tracking-wider text-gold-300 block">
+                <span className="text-[10px] uppercase font-mono tracking-wider text-gold-600 block">
                   Tariff (Excl. Tax)
                 </span>
                 <div className="flex items-baseline gap-2">
@@ -161,7 +161,7 @@ export default async function AcExecutivePage() {
                   </span>
                   <span className="text-xs text-cream-soft">/ Single</span>
                 </div>
-                <div className="text-[11px] text-cream-soft/80">
+                <div className="text-[11px] text-cream-soft/90">
                   ₹{doublePrice.toLocaleString("en-IN")} / Double Occupancy
                 </div>
               </div>

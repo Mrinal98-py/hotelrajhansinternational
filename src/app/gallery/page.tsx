@@ -42,13 +42,13 @@ export default function GalleryPage() {
               currentUrl="/gallery"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Visual Experience
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Hotel Rajhans International Photo Gallery
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             Take a visual tour through our guest accommodation, royal suites, AC dormitory, Takshshila dining
             restaurant, front reception lounge, and on-premises facilities in Bhagalpur.
           </p>
@@ -65,7 +65,7 @@ export default function GalleryPage() {
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
               Like What You See? Book Directly With Us
             </h3>
-            <p className="text-xs sm:text-sm text-cream-soft/80">
+            <p className="text-xs sm:text-sm text-cream-soft/90">
               Guaranteed availability, lowest price assurance, and instant room reservation.
             </p>
           </div>

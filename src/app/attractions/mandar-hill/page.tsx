@@ -54,13 +54,13 @@ export default function MandarHillPage() {
               currentUrl="/attractions/mandar-hill"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Sacred Mythology & Geological Marvel
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Mandar Hill (Mandar Parvat)
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             The mythical churning rod of the cosmic ocean (Samudra Manthan), a sacred pilgrimage for
             Hindu and Jain devotees, situated 48 km south of Hotel Rajhans International.
           </p>

@@ -175,13 +175,13 @@ export default async function RoomsPage() {
               currentUrl="/rooms"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Hospitality & Comfort
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Rooms & Luxury Suites in Bhagalpur
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             Experience restful hospitality at Hotel Rajhans International. Each room category is
             engineered for peaceful sleep, productivity, and modern convenience at Kachari Chowk, MG Road.
           </p>
@@ -206,7 +206,7 @@ export default async function RoomsPage() {
                   className="object-cover"
                   priority={idx === 0}
                 />
-                <div className="absolute top-4 left-4 bg-brown-950/85 backdrop-blur-md text-gold-300 text-[11px] font-mono uppercase px-3 py-1 rounded-full border border-gold-400/30">
+                <div className="absolute top-4 left-4 bg-brown-950/85 backdrop-blur-md text-gold-600 text-[11px] font-mono uppercase px-3 py-1 rounded-full border border-gold-600/30">
                   {room.occupancy}
                 </div>
               </div>
@@ -369,7 +369,7 @@ export default async function RoomsPage() {
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
               Guaranteed Best Rate & Direct Booking Perks
             </h3>
-            <p className="text-xs sm:text-sm text-cream-soft/80">
+            <p className="text-xs sm:text-sm text-cream-soft/90">
               Instant confirmation, zero hidden fees, and seamless Cashfree checkout for all rooms.
             </p>
           </div>

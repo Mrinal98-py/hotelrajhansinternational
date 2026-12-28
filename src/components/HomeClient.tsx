@@ -703,14 +703,14 @@ export default function HomeClient() {
                     <div className="pt-2 flex flex-col gap-2">
                       <Link
                         href={card.exploreHref}
-                        className="w-full py-2.5 px-3 rounded-lg border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-semibold text-center flex items-center justify-center gap-1.5 transition-colors"
+                        className="w-full py-2.5 px-3 rounded-lg border border-brown-700/40 bg-cream text-brown-900 hover:bg-gold-700 hover:border-brown-900 hover:text-brown-900 text-xs font-semibold text-center flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <span>{card.exploreLabel}</span>
-                        <ArrowRight className="h-3 w-3 text-gold-400" />
+                        <ArrowRight className="h-3 w-3 text-current" />
                       </Link>
                       <Link
                         href={card.bookHref}
-                        className="w-full py-2.5 px-4 bg-gradient-to-r from-gold-600 to-gold-400 hover:from-gold-700 hover:to-gold-500 text-brown-900 font-bold uppercase tracking-widest text-[11px] rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center"
+                        className="w-full py-2.5 px-4 rounded-lg border border-brown-900 bg-brown-900 text-gold-600 hover:bg-gold-600 hover:text-brown-900 font-bold uppercase tracking-widest text-[11px] shadow-sm transition-colors cursor-pointer flex items-center justify-center"
                       >
                         Book Now
                       </Link>
@@ -788,7 +788,7 @@ export default function HomeClient() {
                 <div className="pt-4">
                   <Link
                     href="/services/beauty-parlour"
-                    className="text-xs font-semibold text-gold-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-semibold text-brown-700 hover:text-brown-900 underline-offset-4 hover:underline inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Explore Beauty Parlour</span>
                     <ArrowRight className="h-3 w-3 text-gold-400" />
@@ -827,7 +827,7 @@ export default function HomeClient() {
                 <div className="pt-4">
                   <Link
                     href="/services/saloon"
-                    className="text-xs font-semibold text-gold-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-semibold text-brown-700 hover:text-brown-900 underline-offset-4 hover:underline inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Explore Grooming Saloon</span>
                     <ArrowRight className="h-3 w-3 text-gold-400" />
@@ -866,7 +866,7 @@ export default function HomeClient() {
                 <div className="pt-4">
                   <Link
                     href="/restaurant"
-                    className="text-xs font-semibold text-gold-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-semibold text-brown-700 hover:text-brown-900 underline-offset-4 hover:underline inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Explore Restaurant</span>
                     <ArrowRight className="h-3 w-3 text-gold-400" />
@@ -903,7 +903,7 @@ export default function HomeClient() {
                 <div className="pt-4">
                   <Link
                     href="/facilities"
-                    className="text-xs font-semibold text-gold-300 hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-semibold text-brown-700 hover:text-brown-900 underline-offset-4 hover:underline inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>View Hotel Facilities</span>
                     <ArrowRight className="h-3 w-3 text-gold-400" />
@@ -916,7 +916,7 @@ export default function HomeClient() {
           <div className="flex flex-wrap items-center justify-center gap-4 mt-12">
             <Link
               href="/services"
-              className="px-6 py-3 rounded-xl border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+              className="px-6 py-3 rounded-xl border border-brown-700/40 bg-cream text-brown-900 hover:bg-gold-700 hover:border-brown-900 hover:text-brown-900 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
             >
               <span>View All Services</span>
               <ArrowRight className="h-3.5 w-3.5 text-gold-400" />
@@ -930,7 +930,7 @@ export default function HomeClient() {
             </Link>
             <Link
               href="/facilities"
-              className="px-6 py-3 rounded-xl border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
+              className="px-6 py-3 rounded-xl border border-brown-700/40 bg-cream text-brown-900 hover:bg-gold-700 hover:border-brown-900 hover:text-brown-900 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-colors"
             >
               <span>View Facilities</span>
               <ArrowRight className="h-3.5 w-3.5 text-gold-400" />

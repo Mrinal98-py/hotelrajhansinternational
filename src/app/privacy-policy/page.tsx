@@ -31,13 +31,13 @@ export default function PrivacyPolicyPage() {
               currentUrl="/privacy-policy"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Data Protection & Trust
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Privacy Policy
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             Takshshila Regency Pvt. Ltd. is committed to maintaining the confidentiality and integrity
             of your personal and transactional information.
           </p>

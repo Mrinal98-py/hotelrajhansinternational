@@ -149,13 +149,13 @@ export default function FacilitiesPage() {
               currentUrl="/facilities"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Comfort & Convenience
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Hotel Facilities in Bhagalpur
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             Designed to ensure effortless productivity for business delegates and restful comfort
             for leisure families visiting Bhagalpur, Bihar.
           </p>
@@ -222,7 +222,7 @@ export default function FacilitiesPage() {
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
               Experience Our Complete Hospitality
             </h3>
-            <p className="text-xs sm:text-sm text-cream-soft/80">
+            <p className="text-xs sm:text-sm text-cream-soft/90">
               Book your room directly online for guaranteed availability and instant confirmation.
             </p>
           </div>

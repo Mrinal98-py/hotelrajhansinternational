@@ -44,13 +44,13 @@ export default function ServicesRestaurantPage() {
               currentUrl="/services/restaurant"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-1">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-1">
             In-House Fine Dining
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3">
             Takshshila Restaurant Service
           </h1>
-          <p className="text-xs sm:text-sm text-cream-soft/80 max-w-xl">
+          <p className="text-xs sm:text-sm text-cream-soft/90 max-w-xl">
             A celebrated culinary landmark inside Hotel Rajhans International serving guests and visitors in Bhagalpur.
           </p>
         </div>

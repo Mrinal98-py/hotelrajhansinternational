@@ -48,13 +48,13 @@ export default function BeautyParlourPage() {
               currentUrl="/services/beauty-parlour"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-1">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-1">
             Ladies Beauty & Wellness
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3">
             Rajhans Ladies Beauty Parlour
           </h1>
-          <p className="text-xs sm:text-sm text-cream-soft/80 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-cream-soft/90 max-w-xl leading-relaxed">
             Hair, skincare, and beauty treatments without leaving the hotel. An exclusive sanctuary
             for ladies with professional beauticians and trusted cosmetic care.
           </p>

@@ -62,21 +62,21 @@ export default function Breadcrumbs({
               href={resolvedBackLink.href}
               className={
                 isDark
-                  ? "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-400/10 hover:bg-gold-400/20 text-gold-300 hover:text-gold-100 border border-gold-400/25 text-xs font-semibold tracking-wide transition-all shadow-xs shrink-0 group"
+                  ? "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-600/15 hover:bg-gold-600/25 text-cream-soft hover:text-gold-600 border border-gold-600/35 text-xs font-semibold tracking-wide transition-all shadow-xs shrink-0 group"
                   : "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brown-900/5 hover:bg-brown-900/10 text-brown-800 hover:text-brown-950 border border-brown-900/15 text-xs font-semibold tracking-wide transition-all shadow-xs shrink-0 group"
               }
               title={`Return to ${resolvedBackLink.label}`}
             >
               <ArrowLeft
                 className={`h-3 w-3 transition-transform group-hover:-translate-x-0.5 ${
-                  isDark ? "text-gold-400" : "text-brown-600"
+                  isDark ? "text-gold-600" : "text-brown-600"
                 }`}
               />
               <span>Back to {resolvedBackLink.label}</span>
             </Link>
             <div
               className={`h-4 w-px hidden sm:block shrink-0 ${
-                isDark ? "bg-gold-400/25" : "bg-brown-900/15"
+                isDark ? "bg-gold-600/30" : "bg-brown-900/15"
               }`}
             />
           </>
@@ -85,7 +85,7 @@ export default function Breadcrumbs({
         <nav aria-label="Breadcrumb">
           <ol
             className={`flex items-center flex-wrap gap-1.5 list-none p-0 m-0 ${
-              isDark ? "text-gold-200/90" : "text-brown-700"
+              isDark ? "text-cream-soft/85" : "text-brown-700"
             }`}
           >
             <li className="flex items-center gap-1.5">
@@ -93,13 +93,13 @@ export default function Breadcrumbs({
                 href="/"
                 className={
                   isDark
-                    ? "inline-flex items-center gap-1 hover:text-gold-100 font-medium transition-colors"
+                    ? "inline-flex items-center gap-1 hover:text-gold-600 font-medium transition-colors"
                     : "inline-flex items-center gap-1 hover:text-brown-950 font-medium transition-colors"
                 }
               >
                 <Home
                   className={`h-3.5 w-3.5 ${
-                    isDark ? "text-gold-400/80" : "text-brown-600"
+                    isDark ? "text-gold-600" : "text-brown-600"
                   }`}
                 />
                 <span>Home</span>
@@ -112,7 +112,7 @@ export default function Breadcrumbs({
                 <li key={index} className="flex items-center gap-1.5">
                   <ChevronRight
                     className={`h-3 w-3 shrink-0 ${
-                      isDark ? "text-gold-400/60" : "text-brown-400"
+                      isDark ? "text-gold-600/70" : "text-brown-400"
                     }`}
                   />
                   {item.url && !isLast ? (
@@ -120,7 +120,7 @@ export default function Breadcrumbs({
                       href={item.url}
                       className={
                         isDark
-                          ? "hover:text-gold-100 font-medium transition-colors"
+                          ? "hover:text-gold-600 font-medium transition-colors"
                           : "hover:text-brown-950 font-medium transition-colors"
                       }
                     >
@@ -129,7 +129,7 @@ export default function Breadcrumbs({
                   ) : (
                     <span
                       className={`font-semibold ${
-                        isDark ? "text-cream" : "text-brown-950"
+                        isDark ? "text-cream-soft" : "text-brown-950"
                       }`}
                       aria-current="page"
                     >

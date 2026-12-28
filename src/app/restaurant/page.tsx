@@ -79,13 +79,13 @@ export default async function RestaurantPage() {
               currentUrl="/restaurant"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Fine Dining & Culinary Excellence
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Takshshila Restaurant in Bhagalpur
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             Welcome to Takshshila Restaurant, the premier dining destination inside Hotel Rajhans
             International. Offering authentic North Indian flavors, sizzling tandoori delicacies,
             Indo-Chinese specialties, and wholesome Bihari thalis in a relaxed family environment.

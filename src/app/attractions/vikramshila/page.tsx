@@ -54,13 +54,13 @@ export default function VikramshilaPage() {
               currentUrl="/attractions/vikramshila"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Ancient Buddhist Heritage
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Vikramshila Ancient University Ruins
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             The grand 8th-century seat of international Buddhist scholarship founded by the Pala Empire,
             located 44 km east of Hotel Rajhans International near Kahalgaon.
           </p>

@@ -46,13 +46,13 @@ export default function RoomServicePage() {
               currentUrl="/services/room-service"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-1">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-1">
             Round-The-Clock In-Room Dining
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-3">
             24/7 Room Service in Bhagalpur
           </h1>
-          <p className="text-xs sm:text-sm text-cream-soft/80 max-w-xl">
+          <p className="text-xs sm:text-sm text-cream-soft/90 max-w-xl">
             Freshly prepared culinary selections delivered directly to your room from our master kitchen.
           </p>
         </div>

@@ -31,13 +31,13 @@ export default function TermsAndConditionsPage() {
               currentUrl="/terms-and-conditions"
             />
           </div>
-          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-400 font-bold block mb-2">
+          <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-2">
             Stay Guidelines
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
             Terms and Conditions
           </h1>
-          <p className="text-sm sm:text-base text-cream-soft/80 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-cream-soft/90 max-w-2xl leading-relaxed">
             Please review these terms and conditions before confirming your reservation at Hotel Rajhans
             International, operated by Takshshila Regency Pvt. Ltd.
           </p>

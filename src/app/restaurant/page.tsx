@@ -71,7 +71,7 @@ export default async function RestaurantPage() {
       />
 
       {/* Hero Banner */}
-      <section className="bg-gradient-to-b from-brown-900 via-brown-950 to-brown-900 text-cream py-14 px-6 border-b border-gold-400/20">
+      <section className="bg-gradient-to-b from-transparent via-brown-900 to-transparent text-cream py-14 px-6 border-b border-gold-400/20">
         <div className="max-w-6xl mx-auto">
           <div className="mb-3">
             <Breadcrumbs

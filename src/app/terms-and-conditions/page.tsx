@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function TermsAndConditionsPage() {
   return (
     <PublicLayout>
-      <section className="bg-gradient-to-b from-transparent via-brown-900 to-transparent text-cream py-14 px-6 border-b border-gold-400/20">
+      <section className="bg-gradient-to-b from-transparent via-brown-900 to-transparent text-cream py-14 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="mb-3">
             <Breadcrumbs

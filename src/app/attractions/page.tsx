@@ -95,7 +95,7 @@ export default function AttractionsPage() {
   return (
     <PublicLayout>
       {/* Header Banner */}
-      <section className="bg-gradient-to-b from-transparent via-brown-900 to-transparent text-cream py-14 px-6 border-b border-gold-400/20">
+      <section className="bg-gradient-to-b from-transparent via-brown-900 to-transparent text-cream py-14 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="mb-3">
             <Breadcrumbs
@@ -201,7 +201,7 @@ export default function AttractionsPage() {
       </section>
 
       {/* Travel Assistance Banner */}
-      <section className="bg-gradient-to-b from-transparent via-brown-900 to-transparent text-cream py-12 px-6 border-t border-gold-400/20">
+      <section className="bg-gradient-to-b from-transparent via-brown-900 to-transparent text-cream py-12 px-6">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">

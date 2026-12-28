@@ -71,8 +71,8 @@ export default function SiteHeader() {
         aria-label="Main Navigation"
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? "bg-cream/95 backdrop-blur-md shadow-md border-b border-brown-900/15 py-3"
-            : "bg-cream/90 backdrop-blur-sm border-b border-brown-900/10 py-4"
+            ? "bg-cream/95 backdrop-blur-md shadow-md border-b border-brown-900/10 py-3"
+            : "bg-cream py-4"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">

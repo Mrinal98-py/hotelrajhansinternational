@@ -13,7 +13,7 @@ export default function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-cream-soft border-t border-brown-900/15 text-brown-900 pt-16 pb-12 font-sans">
+    <footer className="w-full bg-cream-soft text-brown-900 pt-16 pb-12 font-sans">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Column 1: Brand & NAP */}

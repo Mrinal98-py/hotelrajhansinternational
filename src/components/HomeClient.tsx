@@ -150,7 +150,7 @@ export default function HomeClient() {
       name: "Executive Room",
       single: 3790,
       double: 4490,
-      status: "DEACTIVATED",
+      status: "AVAILABLE",
       description: "Good for solo travellers and short business trips.",
       amenities: ["Standard Bed", "Study Table", "Fruit Basket", "TV", "Large Wardrobe", "A/C"],
     },
@@ -158,7 +158,7 @@ export default function HomeClient() {
       name: "Deluxe Room",
       single: 3790,
       double: 4490,
-      status: "DEACTIVATED",
+      status: "AVAILABLE",
       description: "More space and a pocket-spring bed.",
       amenities: ["Pocket Spring Bed", "Study Table", "Fruit Basket", "TV", "Large Wardrobe", "A/C"],
     },
@@ -166,7 +166,7 @@ export default function HomeClient() {
       name: "Royal Suite",
       single: 5190,
       double: 5190,
-      status: "DEACTIVATED",
+      status: "AVAILABLE",
       description: "Separate bedroom and living room with two washrooms.",
       amenities: [
         "Bedroom + Living Room",
@@ -564,7 +564,7 @@ export default function HomeClient() {
             </div>
             <div className="flex flex-col md:items-end gap-2">
               <p className="text-gold-200/60 text-sm max-w-md font-normal leading-relaxed">
-                Four room categories. Prices below are per night before taxes.
+                Four room categories designed for comfort and convenience.
               </p>
               <Link
                 href="/rooms"
@@ -577,314 +577,118 @@ export default function HomeClient() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Standard Room */}
-            <div className="glass-card rounded-lg overflow-hidden flex flex-col border border-gold-400/10 group">
-              <div className="relative h-[240px] w-full overflow-hidden">
-                <Image
-                  src="/images/standard/Standard001.jpg"
-                  alt={roomsData.standard?.name || "Standard Room"}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  sizes="(max-width: 1024px) 100vw, 25vw"
-                  loading="lazy"
-                />
-              </div>
+            {[
+              {
+                key: "standard",
+                image: "/images/standard/Standard001.jpg",
+                fallbackName: "Standard Room",
+                fallbackDesc: "Comfortable and budget-friendly accommodation designed for solo travelers and couples.",
+                fallbackAmenities: ["Comfort Bed", "Study Table", "Air Conditioning", "LED TV"],
+                exploreHref: "/rooms/standard-room",
+                exploreLabel: "Explore Standard Room",
+                bookHref: "/booking?room=standard",
+              },
+              {
+                key: "executive",
+                image: "/images/executive/Room-001.jpg",
+                fallbackName: "Executive Room",
+                fallbackDesc: "Good for solo travellers and short business trips.",
+                fallbackAmenities: ["Standard Bed", "Study Table", "TV", "A/C"],
+                exploreHref: "/rooms/ac-executive",
+                exploreLabel: "Explore AC Executive",
+                bookHref: "/booking?room=ac-executive",
+              },
+              {
+                key: "deluxe",
+                image: "/images/deluxe/Delux001.jpg",
+                fallbackName: "Deluxe Room",
+                fallbackDesc: "More space and a pocket-spring bed.",
+                fallbackAmenities: ["Pocket Spring Bed", "Study Table", "TV", "A/C"],
+                exploreHref: "/rooms/ac-deluxe",
+                exploreLabel: "Explore AC Deluxe",
+                bookHref: "/booking?room=ac-deluxe",
+              },
+              {
+                key: "royal",
+                image: "/images/suite/SR001.jpg",
+                fallbackName: "Royal Suite",
+                fallbackDesc: "Separate bedroom and living room with two washrooms.",
+                fallbackAmenities: ["Bedroom + Living Room", "Double Washroom", "Mini Fridge", "A/C"],
+                exploreHref: "/rooms/royal-suite",
+                exploreLabel: "Explore Royal Suite",
+                bookHref: "/booking?room=royal-suite",
+              },
+            ].map((card) => {
+              const room = roomsData[card.key];
+              const name = room?.name || card.fallbackName;
+              const description = room?.description || card.fallbackDesc;
+              const amenities =
+                room?.amenities && room.amenities.length > 0
+                  ? room.amenities.slice(0, 4)
+                  : card.fallbackAmenities;
 
-              <div className="p-5 flex-grow flex flex-col justify-between space-y-5">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-baseline gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="font-serif text-lg md:text-xl text-gold-50 font-medium tracking-wide">
-                        {roomsData.standard?.name || "Standard Room"}
+              return (
+                <div
+                  key={card.key}
+                  className="glass-card rounded-lg overflow-hidden flex flex-col border border-gold-400/15 group"
+                >
+                  <div className="relative h-[220px] w-full overflow-hidden">
+                    <Image
+                      src={card.image}
+                      alt={name}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div className="p-5 flex-grow flex flex-col justify-between gap-5">
+                    <div className="space-y-3">
+                      <h3 className="font-serif text-xl text-gold-50 font-medium tracking-wide">
+                        {name}
                       </h3>
-                      {roomsData.standard?.status && (
-                        <span
-                          className={`text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded font-mono font-semibold border ${
-                            roomsData.standard.status === "AVAILABLE"
-                              ? "bg-emerald-950/60 text-emerald-300 border-emerald-500/30"
-                              : roomsData.standard.status === "OCCUPIED"
-                              ? "bg-red-950/60 text-red-300 border-red-500/30"
-                              : "bg-amber-950/60 text-amber-300 border-amber-500/30"
-                          }`}
-                        >
-                          {roomsData.standard.status}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-right">
-                      <p className="text-gold-300 font-sans text-base font-semibold">
-                        ₹{(roomsData.standard?.single || 2699).toLocaleString()} <span className="text-[10px] text-gold-200/50 font-sans font-normal">/ Single</span>
+
+                      <p className="text-gold-200/70 text-xs leading-relaxed line-clamp-2 min-h-[2.5rem]">
+                        {description}
                       </p>
-                      <p className="text-gold-200/60 font-sans text-xs">
-                        ₹{(roomsData.standard?.double || 3299).toLocaleString()} <span className="text-[9px] text-gold-200/40 font-sans font-normal">/ Double</span>
-                      </p>
+
+                      <div className="pt-1">
+                        <p className="text-[10px] text-gold-200/50 uppercase tracking-widest mb-2 font-semibold">
+                          Includes
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {amenities.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[10px] bg-brown-900/5 border border-gold-400/10 text-gold-200/80 py-1 px-2 rounded-md"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                  </div>
 
-                  <p className="text-gold-200/60 text-xs leading-relaxed line-clamp-2">
-                    {roomsData.standard?.description || "Comfortable and budget-friendly accommodation."}
-                  </p>
-
-                  <div className="pt-1">
-                    <p className="text-[10px] text-gold-200/40 uppercase tracking-widest mb-1.5 font-semibold">Includes</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(roomsData.standard?.amenities || ["Comfort Bed", "Study Table", "A/C", "TV", "Wi-Fi"]).slice(0, 4).map((tag) => (
-                        <span key={tag} className="text-[9px] bg-brown-900/5 border border-gold-400/5 text-gold-200/70 py-0.5 px-2 rounded-md">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-3 flex flex-col gap-2">
-                  <Link
-                    href="/rooms/standard-room"
-                    className="w-full py-2 px-3 rounded-lg border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-semibold text-center flex items-center justify-center gap-1 transition-colors"
-                  >
-                    <span>Explore Standard</span>
-                    <ArrowRight className="h-3 w-3 text-gold-400" />
-                  </Link>
-                  <Link
-                    href="/booking?room=standard"
-                    className="w-full py-2 px-3 bg-gradient-to-r from-gold-600 to-gold-400 hover:from-gold-700 hover:to-gold-500 text-brown-900 font-bold uppercase tracking-widest text-[10px] rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center"
-                  >
-                    Book Room
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Executive Room */}
-            <div className="glass-card rounded-lg overflow-hidden flex flex-col border border-gold-400/10 group">
-              <div className="relative h-[280px] w-full overflow-hidden">
-                <Image
-                  src="/images/executive/Room-001.jpg"
-                  alt={roomsData.executive.name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="p-6 flex-grow flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-baseline gap-2">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-serif text-xl md:text-2xl text-gold-50 font-medium tracking-wide">
-                        {roomsData.executive.name}
-                      </h3>
-                      {roomsData.executive.status && (
-                        <span
-                          className={`text-[9px] uppercase tracking-wider px-2 py-0.5 rounded font-mono font-semibold border ${
-                            roomsData.executive.status === "AVAILABLE"
-                              ? "bg-emerald-950/60 text-emerald-300 border-emerald-500/30"
-                              : roomsData.executive.status === "OCCUPIED"
-                              ? "bg-red-950/60 text-red-300 border-red-500/30"
-                              : "bg-amber-950/60 text-amber-300 border-amber-500/30"
-                          }`}
-                        >
-                          {roomsData.executive.status}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-right">
-                      <p className="text-gold-300 font-sans text-lg font-semibold">
-                        ₹{roomsData.executive.single.toLocaleString()} <span className="text-[10px] text-gold-200/50 font-sans font-normal">/ Single</span>
-                      </p>
-                      <p className="text-gold-200/60 font-sans text-xs">
-                        ₹{roomsData.executive.double.toLocaleString()} <span className="text-[9px] text-gold-200/40 font-sans font-normal">/ Double</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-gold-200/60 text-xs leading-relaxed">
-                    {roomsData.executive.description}
-                  </p>
-
-                  <div className="pt-2">
-                    <p className="text-[10px] text-gold-200/40 uppercase tracking-widest mb-2 font-semibold">Includes</p>
-                    <div className="flex flex-wrap gap-2">
-                      {roomsData.executive.amenities.map((tag) => (
-                        <span key={tag} className="text-[9px] bg-brown-900/5 border border-gold-400/5 text-gold-200/70 py-1 px-2.5 rounded-md">
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="pt-2 flex flex-col gap-2">
+                      <Link
+                        href={card.exploreHref}
+                        className="w-full py-2.5 px-3 rounded-lg border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-semibold text-center flex items-center justify-center gap-1.5 transition-colors"
+                      >
+                        <span>{card.exploreLabel}</span>
+                        <ArrowRight className="h-3 w-3 text-gold-400" />
+                      </Link>
+                      <Link
+                        href={card.bookHref}
+                        className="w-full py-2.5 px-4 bg-gradient-to-r from-gold-600 to-gold-400 hover:from-gold-700 hover:to-gold-500 text-brown-900 font-bold uppercase tracking-widest text-[11px] rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center"
+                      >
+                        Book Now
+                      </Link>
                     </div>
                   </div>
                 </div>
-
-                <div className="pt-4 flex flex-col sm:flex-row gap-2.5">
-                  <Link
-                    href="/rooms/ac-executive"
-                    className="flex-1 py-2.5 px-3 rounded-lg border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-semibold text-center flex items-center justify-center gap-1 transition-colors"
-                  >
-                    <span>Explore AC Executive Rooms</span>
-                    <ArrowRight className="h-3 w-3 text-gold-400" />
-                  </Link>
-                  <Link
-                    href="/booking?room=ac-executive"
-                    className="py-2.5 px-4 bg-gradient-to-r from-gold-600 to-gold-400 hover:from-gold-700 hover:to-gold-500 text-brown-900 font-bold uppercase tracking-widest text-[10px] rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center"
-                  >
-                    Book Room
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Deluxe Room */}
-            <div className="glass-card rounded-lg overflow-hidden flex flex-col border border-gold-400/10 group">
-              <div className="relative h-[280px] w-full overflow-hidden">
-                <Image
-                  src="/images/deluxe/Delux001.jpg"
-                  alt={roomsData.deluxe.name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="p-6 flex-grow flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-baseline gap-2">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-serif text-xl md:text-2xl text-gold-50 font-medium tracking-wide">
-                        {roomsData.deluxe.name}
-                      </h3>
-                      {roomsData.deluxe.status && (
-                        <span
-                          className={`text-[9px] uppercase tracking-wider px-2 py-0.5 rounded font-mono font-semibold border ${
-                            roomsData.deluxe.status === "AVAILABLE"
-                              ? "bg-emerald-950/60 text-emerald-300 border-emerald-500/30"
-                              : roomsData.deluxe.status === "OCCUPIED"
-                              ? "bg-red-950/60 text-red-300 border-red-500/30"
-                              : "bg-amber-950/60 text-amber-300 border-amber-500/30"
-                          }`}
-                        >
-                          {roomsData.deluxe.status}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-right">
-                      <p className="text-gold-300 font-sans text-lg font-semibold">
-                        ₹{roomsData.deluxe.single.toLocaleString()} <span className="text-[10px] text-gold-200/50 font-sans font-normal">/ Single</span>
-                      </p>
-                      <p className="text-gold-200/60 font-sans text-xs">
-                        ₹{roomsData.deluxe.double.toLocaleString()} <span className="text-[9px] text-gold-200/40 font-sans font-normal">/ Double</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-gold-200/60 text-xs leading-relaxed">
-                    {roomsData.deluxe.description}
-                  </p>
-
-                  <div className="pt-2">
-                    <p className="text-[10px] text-gold-200/40 uppercase tracking-widest mb-2 font-semibold">Includes</p>
-                    <div className="flex flex-wrap gap-2">
-                      {roomsData.deluxe.amenities.map((tag) => (
-                        <span key={tag} className="text-[9px] bg-brown-900/5 border border-gold-400/5 text-gold-200/70 py-1 px-2.5 rounded-md">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 flex flex-col sm:flex-row gap-2.5">
-                  <Link
-                    href="/rooms/ac-deluxe"
-                    className="flex-1 py-2.5 px-3 rounded-lg border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-semibold text-center flex items-center justify-center gap-1 transition-colors"
-                  >
-                    <span>Explore AC Deluxe Rooms</span>
-                    <ArrowRight className="h-3 w-3 text-gold-400" />
-                  </Link>
-                  <Link
-                    href="/booking?room=ac-deluxe"
-                    className="py-2.5 px-4 bg-gradient-to-r from-gold-600 to-gold-400 hover:from-gold-700 hover:to-gold-500 text-brown-900 font-bold uppercase tracking-widest text-[10px] rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center"
-                  >
-                    Book Room
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Royal Suite */}
-            <div className="glass-card rounded-lg overflow-hidden flex flex-col border border-gold-400/15 group shadow-xl">
-              <div className="relative h-[280px] w-full overflow-hidden">
-                <Image
-                  src="/images/suite/SR001.jpg"
-                  alt={roomsData.royal.name}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="p-6 flex-grow flex flex-col justify-between space-y-6">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-baseline gap-2">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-serif text-xl md:text-2xl text-gold-50 font-medium tracking-wide">
-                        {roomsData.royal.name}
-                      </h3>
-                      {roomsData.royal.status && (
-                        <span
-                          className={`text-[9px] uppercase tracking-wider px-2 py-0.5 rounded font-mono font-semibold border ${
-                            roomsData.royal.status === "AVAILABLE"
-                              ? "bg-emerald-950/60 text-emerald-300 border-emerald-500/30"
-                              : roomsData.royal.status === "OCCUPIED"
-                              ? "bg-red-950/60 text-red-300 border-red-500/30"
-                              : "bg-amber-950/60 text-amber-300 border-amber-500/30"
-                          }`}
-                        >
-                          {roomsData.royal.status}
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-right">
-                      <p className="text-gold-300 font-sans text-xl font-semibold">
-                        ₹{roomsData.royal.single.toLocaleString()} <span className="text-[10px] text-gold-200/50 font-sans font-normal">/ Suite</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-gold-200/60 text-xs leading-relaxed">
-                    {roomsData.royal.description}
-                  </p>
-
-                  <div className="pt-2">
-                    <p className="text-[10px] text-gold-200/40 uppercase tracking-widest mb-2 font-semibold">Includes</p>
-                    <div className="flex flex-wrap gap-2">
-                      {roomsData.royal.amenities.map((tag) => (
-                        <span key={tag} className="text-[9px] bg-brown-900/5 border border-gold-400/5 text-gold-200/70 py-1 px-2.5 rounded-md">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 flex flex-col sm:flex-row gap-2.5">
-                  <Link
-                    href="/rooms/royal-suite"
-                    className="flex-1 py-2.5 px-3 rounded-lg border border-gold-400/30 text-gold-200 hover:text-white hover:border-gold-400 text-xs font-semibold text-center flex items-center justify-center gap-1 transition-colors"
-                  >
-                    <span>Explore Royal Suite</span>
-                    <ArrowRight className="h-3 w-3 text-gold-400" />
-                  </Link>
-                  <Link
-                    href="/booking?room=royal-suite"
-                    className="py-2.5 px-4 bg-gradient-to-r from-gold-600 to-gold-400 hover:from-gold-700 hover:to-gold-500 text-brown-900 font-bold uppercase tracking-widest text-[10px] rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center"
-                  >
-                    Book Suite
-                  </Link>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>

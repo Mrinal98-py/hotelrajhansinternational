@@ -128,28 +128,28 @@ export default function SiteHeader() {
                       className="block px-3 py-2 rounded-lg text-xs hover:bg-brown-900/10"
                     >
                       <div className="font-semibold text-brown-900">Standard Room</div>
-                      <div className="text-[10px] text-brown-600">From ₹2,699 • Prime Value & Comfort</div>
+                      <div className="text-[10px] text-brown-600">Prime Value & Comfort</div>
                     </Link>
                     <Link
                       href="/rooms/ac-executive"
                       className="block px-3 py-2 rounded-lg text-xs hover:bg-brown-900/10"
                     >
                       <div className="font-semibold text-brown-900">AC Executive</div>
-                      <div className="text-[10px] text-brown-600">From ₹3,790 • Solo & Business</div>
+                      <div className="text-[10px] text-brown-600">Solo & Business</div>
                     </Link>
                     <Link
                       href="/rooms/ac-deluxe"
                       className="block px-3 py-2 rounded-lg text-xs hover:bg-brown-900/10"
                     >
                       <div className="font-semibold text-brown-900">AC Deluxe</div>
-                      <div className="text-[10px] text-brown-600">From ₹3,790 • Pocket-Spring Comfort</div>
+                      <div className="text-[10px] text-brown-600">Pocket-Spring Comfort</div>
                     </Link>
                     <Link
                       href="/rooms/royal-suite"
                       className="block px-3 py-2 rounded-lg text-xs hover:bg-brown-900/10"
                     >
                       <div className="font-semibold text-brown-900">Royal Suite</div>
-                      <div className="text-[10px] text-brown-600">From ₹5,190 • 2 Washrooms & Lounge</div>
+                      <div className="text-[10px] text-brown-600">2 Washrooms & Lounge</div>
                     </Link>
                   </div>
                 </div>

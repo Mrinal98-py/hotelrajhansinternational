@@ -55,11 +55,6 @@ const ROOM_GALLERY = [
 
 const ROOM_FAQS = [
   {
-    question: "What is the tariff for a Standard Room at Hotel Rajhans International?",
-    answer:
-      "The Standard Room is priced at ₹2,699 per night for single occupancy and ₹3,299 per night for double occupancy (12% GST extra). Direct bookings include complimentary high-speed Wi-Fi.",
-  },
-  {
     question: "Which room numbers are in the Standard Room category?",
     answer:
       "Our Standard Room inventory comprises 6 dedicated physical rooms: Room 101 (Floor 1), Rooms 201, 211, 212, 214 (Floor 2), and Room 301 (Floor 3).",
@@ -156,30 +151,13 @@ export default async function StandardRoomPage() {
               </p>
             </div>
 
-            <div className="bg-cream/10 border border-gold-400/30 rounded-2xl p-4 backdrop-blur-md flex items-center gap-6">
-              <div>
-                <span className="text-[10px] uppercase font-mono tracking-wider text-gold-300 block">
-                  Tariff (Excl. GST)
-                </span>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-2xl sm:text-3xl font-bold text-white">
-                    ₹{singlePrice.toLocaleString("en-IN")}
-                  </span>
-                  <span className="text-xs text-cream-soft">/ Single</span>
-                </div>
-                <div className="text-[11px] text-cream-soft/80">
-                  ₹{doublePrice.toLocaleString("en-IN")} / Double Occupancy
-                </div>
-              </div>
-
-              <Link
-                href="/booking?room=standard"
-                className="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-brown-950 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-1.5 shadow-sm"
-              >
-                <CalendarCheck className="h-3.5 w-3.5" />
-                <span>Book Room</span>
-              </Link>
-            </div>
+            <Link
+              href="/booking?room=standard"
+              className="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-brown-950 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2 shadow-sm shrink-0"
+            >
+              <CalendarCheck className="h-4 w-4" />
+              <span>Book Now</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -332,26 +310,11 @@ export default async function StandardRoomPage() {
                 Best price guarantee with zero booking convenience charges. Instant confirmation.
               </p>
 
-              <div className="p-4 bg-white rounded-xl border border-brown-900/10 mb-5 space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-brown-600">Single Occupancy:</span>
-                  <span className="font-bold text-brown-950">₹{singlePrice.toLocaleString("en-IN")} / night</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-brown-600">Double Occupancy:</span>
-                  <span className="font-bold text-brown-950">₹{doublePrice.toLocaleString("en-IN")} / night</span>
-                </div>
-                <div className="flex justify-between text-[11px] text-brown-500 pt-1 border-t border-brown-900/5">
-                  <span>Taxes:</span>
-                  <span>12% GST applicable</span>
-                </div>
-              </div>
-
               <Link
                 href="/booking?room=standard"
                 className="w-full py-3 rounded-xl bg-brown-900 hover:bg-brown-800 text-cream font-bold text-xs uppercase tracking-wider text-center block shadow-sm transition-colors mb-3"
               >
-                Proceed to Booking
+                Book Now
               </Link>
 
               <a

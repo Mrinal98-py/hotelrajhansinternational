@@ -59,14 +59,9 @@ const ROOM_FAQS = [
       "The AC Deluxe Room provides a larger square footage layout with an upgraded pocket-spring orthopedic mattress that provides superior spine support and sleep comfort, along with an expanded seating area.",
   },
   {
-    question: "What is the tariff for the AC Deluxe Room?",
-    answer:
-      "The AC Deluxe Room starts at ₹3,790 per night for single occupancy and ₹4,490 per night for double occupancy (taxes extra). Includes high-speed Wi-Fi and direct access to hotel amenities.",
-  },
-  {
     question: "Can an extra bed or guest be accommodated in the Deluxe Room?",
     answer:
-      "Yes, an extra rollaway bed can be provided in the AC Deluxe Room upon request at ₹600 per night subject to availability.",
+      "Yes, an extra rollaway bed can be provided in the AC Deluxe Room upon request subject to availability.",
   },
   {
     question: "Is high-speed Wi-Fi included in the Deluxe Room rate?",
@@ -149,30 +144,13 @@ export default async function AcDeluxePage() {
               </p>
             </div>
 
-            <div className="bg-cream/10 border border-gold-400/30 rounded-2xl p-4 backdrop-blur-md flex items-center gap-6">
-              <div>
-                <span className="text-[10px] uppercase font-mono tracking-wider text-gold-300 block">
-                  Tariff (Excl. Tax)
-                </span>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-2xl sm:text-3xl font-bold text-white">
-                    ₹{singlePrice.toLocaleString("en-IN")}
-                  </span>
-                  <span className="text-xs text-cream-soft">/ Single</span>
-                </div>
-                <div className="text-[11px] text-cream-soft/80">
-                  ₹{doublePrice.toLocaleString("en-IN")} / Double Occupancy
-                </div>
-              </div>
-
-              <Link
-                href="/booking?room=ac-deluxe"
-                className="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-brown-950 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-1.5 shadow-sm"
-              >
-                <CalendarCheck className="h-3.5 w-3.5" />
-                <span>Book Deluxe</span>
-              </Link>
-            </div>
+            <Link
+              href="/booking?room=ac-deluxe"
+              className="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-brown-950 font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2 shadow-sm shrink-0"
+            >
+              <CalendarCheck className="h-4 w-4" />
+              <span>Book Now</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -279,7 +257,7 @@ export default async function AcDeluxePage() {
                 </div>
                 <div className="grid grid-cols-2 p-3.5 border-b border-brown-900/10">
                   <span className="font-semibold text-brown-700">Extra Bed Option</span>
-                  <span className="text-brown-950">Available at ₹600 / night</span>
+                  <span className="text-brown-950">Available on request</span>
                 </div>
                 <div className="grid grid-cols-2 p-3.5 bg-cream/30">
                   <span className="font-semibold text-brown-700">Check-in / Check-out</span>
@@ -321,26 +299,11 @@ export default async function AcDeluxePage() {
                 Enjoy pocket-spring comfort, high-speed Wi-Fi, and 24-hour service.
               </p>
 
-              <div className="p-4 bg-white rounded-xl border border-brown-900/10 mb-5 space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-brown-600">Single Occupancy:</span>
-                  <span className="font-bold text-brown-950">₹{singlePrice.toLocaleString("en-IN")} / night</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-brown-600">Double Occupancy:</span>
-                  <span className="font-bold text-brown-950">₹{doublePrice.toLocaleString("en-IN")} / night</span>
-                </div>
-                <div className="flex justify-between text-[11px] text-brown-500 pt-1 border-t border-brown-900/5">
-                  <span>Taxes:</span>
-                  <span>5% GST applicable</span>
-                </div>
-              </div>
-
               <Link
                 href="/booking?room=ac-deluxe"
                 className="w-full py-3 rounded-xl bg-brown-900 hover:bg-brown-800 text-cream font-bold text-xs uppercase tracking-wider text-center block shadow-sm transition-colors mb-3"
               >
-                Proceed to Booking
+                Book Now
               </Link>
 
               <a

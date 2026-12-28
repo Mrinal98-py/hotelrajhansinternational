@@ -36,6 +36,21 @@ export default function SiteHeader() {
     setServicesDropdownOpen(false);
   }, [pathname]);
 
+  // Lock body scroll and close on Escape when mobile menu is open
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <>
       {/* 1. Top Announcement / Quick Contact Bar */}
@@ -69,8 +84,10 @@ export default function SiteHeader() {
       {/* 2. Main Navigation Bar */}
       <nav
         aria-label="Main Navigation"
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-          isScrolled
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          isMobileMenuOpen
+            ? "bg-cream border-b border-brown-900/15 py-3 shadow-md"
+            : isScrolled
             ? "bg-cream/95 backdrop-blur-md shadow-md border-b border-brown-900/10 py-3"
             : "bg-cream py-4"
         }`}
@@ -286,9 +303,12 @@ export default function SiteHeader() {
             </Link>
 
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg border border-brown-900/20 text-brown-900 hover:bg-brown-900/5 cursor-pointer"
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden p-2 rounded-lg border border-brown-900/20 text-brown-900 hover:bg-brown-900/10 active:bg-brown-900/15 cursor-pointer transition-colors"
               aria-label="Toggle Navigation Menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -297,68 +317,89 @@ export default function SiteHeader() {
 
         {/* 3. Mobile Navigation Drawer */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden fixed inset-x-0 top-full bg-cream-soft border-b border-brown-900/20 shadow-2xl p-6 max-h-[85vh] overflow-y-auto space-y-4 animate-fade-in text-brown-900">
+          <div
+            id="mobile-nav-drawer"
+            className="lg:hidden absolute inset-x-0 top-full z-50 bg-cream-soft border-b border-brown-900/20 shadow-2xl p-5 max-h-[calc(100dvh-4.5rem)] overflow-y-auto space-y-4 text-brown-900"
+          >
             <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
-              <Link href="/" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Home
-              </Link>
-              <Link href="/rooms" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Rooms & Suites
-              </Link>
-              <Link href="/rooms/standard-room" className="p-2 rounded-lg text-xs text-brown-700 pl-4">
-                • Standard Room
-              </Link>
-              <Link href="/rooms/ac-executive" className="p-2 rounded-lg text-xs text-brown-700 pl-4">
-                • AC Executive
-              </Link>
-              <Link href="/rooms/ac-deluxe" className="p-2 rounded-lg text-xs text-brown-700 pl-4">
-                • AC Deluxe
-              </Link>
-              <Link href="/rooms/royal-suite" className="p-2 rounded-lg text-xs text-brown-700 pl-4 col-span-2">
-                • Royal Suite
-              </Link>
-              <Link href="/services" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Services
-              </Link>
-              <Link href="/restaurant" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Restaurant
-              </Link>
-              <Link href="/facilities" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Facilities
-              </Link>
-              <Link href="/gallery" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Gallery
-              </Link>
-              <Link href="/attractions" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Attractions
-              </Link>
-              <Link href="/location" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Location
-              </Link>
-              <Link href="/about" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                About Hotel
-              </Link>
-              <Link href="/reviews" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Guest Reviews
-              </Link>
-              <Link href="/faq" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                FAQs
-              </Link>
-              <Link href="/contact" className="p-2.5 rounded-lg bg-cream/50 hover:bg-cream">
-                Contact Us
-              </Link>
+              {[
+                { href: "/", label: "Home" },
+                { href: "/rooms", label: "Rooms & Suites" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`p-2.5 rounded-lg transition-colors ${
+                    pathname === item.href
+                      ? "bg-brown-900 text-cream-soft"
+                      : "bg-cream/60 hover:bg-cream text-brown-900"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              <div className="col-span-2 grid grid-cols-2 gap-1.5 pl-2 pb-1">
+                {[
+                  { href: "/rooms/standard-room", label: "Standard Room" },
+                  { href: "/rooms/ac-executive", label: "AC Executive" },
+                  { href: "/rooms/ac-deluxe", label: "AC Deluxe" },
+                  { href: "/rooms/royal-suite", label: "Royal Suite" },
+                ].map((sub) => (
+                  <Link
+                    key={sub.href}
+                    href={sub.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`px-2.5 py-2 rounded-lg text-xs font-medium transition-colors ${
+                      pathname === sub.href
+                        ? "bg-brown-900/15 text-brown-950 font-bold"
+                        : "text-brown-700 hover:bg-brown-900/5 hover:text-brown-950"
+                    }`}
+                  >
+                    • {sub.label}
+                  </Link>
+                ))}
+              </div>
+
+              {[
+                { href: "/services", label: "Services" },
+                { href: "/restaurant", label: "Restaurant" },
+                { href: "/facilities", label: "Facilities" },
+                { href: "/gallery", label: "Gallery" },
+                { href: "/attractions", label: "Attractions" },
+                { href: "/location", label: "Location" },
+                { href: "/about", label: "About Hotel" },
+                { href: "/reviews", label: "Guest Reviews" },
+                { href: "/faq", label: "FAQs" },
+                { href: "/contact", label: "Contact Us" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`p-2.5 rounded-lg transition-colors ${
+                    pathname === item.href
+                      ? "bg-brown-900 text-cream-soft"
+                      : "bg-cream/60 hover:bg-cream text-brown-900"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
 
-            <div className="pt-2 border-t border-brown-900/10 space-y-2">
+            <div className="pt-3 border-t border-brown-900/10 space-y-2">
               <Link
                 href="/booking"
-                className="w-full py-3 rounded-xl bg-brown-900 text-cream font-bold text-center text-xs uppercase tracking-wider block shadow-sm"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-3 rounded-xl bg-brown-900 hover:bg-brown-800 text-cream-soft font-bold text-center text-xs uppercase tracking-wider block shadow-sm transition-colors"
               >
                 Book Your Stay
               </Link>
               <a
                 href={`tel:${HOTEL_INFO.telephone}`}
-                className="w-full py-2.5 rounded-xl border border-brown-900/30 text-brown-900 font-semibold text-center text-xs block"
+                className="w-full py-2.5 rounded-xl border border-brown-900/30 hover:bg-brown-900/5 text-brown-900 font-semibold text-center text-xs block transition-colors"
               >
                 Call Front Desk: {HOTEL_INFO.telephone}
               </a>
@@ -366,6 +407,15 @@ export default function SiteHeader() {
           </div>
         )}
       </nav>
+
+      {/* Backdrop overlay when mobile menu is open */}
+      {isMobileMenuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="lg:hidden fixed inset-0 z-40 bg-brown-950/40 backdrop-blur-[1px]"
+        />
+      )}
     </>
   );
 }

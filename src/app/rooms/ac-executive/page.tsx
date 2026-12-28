@@ -126,7 +126,7 @@ export default async function AcExecutivePage() {
       />
 
       {/* Header Banner */}
-      <section className="bg-gradient-to-b from-brown-950 via-brown-900 to-brown-950 text-cream py-10 px-6 border-b border-gold-400/20">
+      <section className="bg-gradient-to-b from-brown-900 via-brown-950 to-brown-900 text-cream py-10 px-6 border-b border-gold-400/20">
         <div className="max-w-6xl mx-auto">
           <div className="mb-3">
             <Breadcrumbs
@@ -139,7 +139,7 @@ export default async function AcExecutivePage() {
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-gold-600 font-bold block mb-1">
+              <span className="text-[11px] uppercase tracking-[0.25em] font-mono text-cream-soft/90 font-bold block mb-1">
                 Corporate & Solo Comfort
               </span>
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">

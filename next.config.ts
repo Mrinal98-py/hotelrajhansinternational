@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
         destination: "/services/saloon",
         permanent: true,
       },
+      {
+        source: "/booking",
+        destination: "https://hotelrajhansinternational.bookingjini.in/",
+        permanent: false,
+      },
     ];
   },
 };

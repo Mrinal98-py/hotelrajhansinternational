@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
+  Images,
 } from "lucide-react";
 
 export interface GalleryPhoto {
@@ -266,117 +267,228 @@ export default function GalleryClient() {
       ? GALLERY_PHOTOS
       : GALLERY_PHOTOS.filter((p) => p.category === activeFilter);
 
+  const activeTabLabel =
+    FILTER_TABS.find((t) => t.id === activeFilter)?.label || "All Photos";
+
+  const handleFilterChange = (tabId: string) => {
+    setActiveFilter(tabId);
+    setSelectedPhotoIndex(null);
+  };
+
   const handleOpenLightbox = (index: number) => {
     setSelectedPhotoIndex(index);
   };
 
-  const handleNextPhoto = () => {
-    if (selectedPhotoIndex === null) return;
-    setSelectedPhotoIndex((selectedPhotoIndex + 1) % filteredPhotos.length);
-  };
+  const handleCloseLightbox = useCallback(() => {
+    setSelectedPhotoIndex(null);
+  }, []);
 
-  const handlePrevPhoto = () => {
-    if (selectedPhotoIndex === null) return;
-    setSelectedPhotoIndex(
-      (selectedPhotoIndex - 1 + filteredPhotos.length) % filteredPhotos.length
+  const handleNextPhoto = useCallback(() => {
+    setSelectedPhotoIndex((prev) =>
+      prev === null ? null : (prev + 1) % filteredPhotos.length
     );
-  };
+  }, [filteredPhotos.length]);
+
+  const handlePrevPhoto = useCallback(() => {
+    setSelectedPhotoIndex((prev) =>
+      prev === null ? null : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+    );
+  }, [filteredPhotos.length]);
+
+  // Keyboard navigation & scroll lock when lightbox is open
+  useEffect(() => {
+    if (selectedPhotoIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleCloseLightbox();
+      else if (e.key === "ArrowRight") handleNextPhoto();
+      else if (e.key === "ArrowLeft") handlePrevPhoto();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedPhotoIndex, handleCloseLightbox, handleNextPhoto, handlePrevPhoto]);
+
+  const currentPhoto =
+    selectedPhotoIndex !== null ? filteredPhotos[selectedPhotoIndex] : null;
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10">
-      {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-        {FILTER_TABS.map((tab) => {
-          const isActive = activeFilter === tab.id;
-          return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      {/* Category Filter Bar */}
+      <div className="mb-8 space-y-4">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {FILTER_TABS.map((tab) => {
+            const isActive = activeFilter === tab.id;
+            const count =
+              tab.id === "all"
+                ? GALLERY_PHOTOS.length
+                : GALLERY_PHOTOS.filter((p) => p.category === tab.id).length;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleFilterChange(tab.id)}
+                aria-pressed={isActive}
+                className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 border ${
+                  isActive
+                    ? "bg-brown-950 text-cream-soft border-brown-950 shadow-sm"
+                    : "bg-cream-soft/90 border-brown-900/15 text-brown-800 hover:bg-gold-700/40 hover:border-brown-700/35 hover:text-brown-950"
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full leading-none ${
+                    isActive
+                      ? "bg-gold-600/25 text-gold-600"
+                      : "bg-brown-900/10 text-brown-700"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center justify-between text-xs text-brown-700 border-b border-brown-900/10 pb-3 px-1">
+          <div className="inline-flex items-center gap-2 font-medium">
+            <Images className="h-3.5 w-3.5 text-brown-600" />
+            <span>
+              Showing <strong className="text-brown-950">{filteredPhotos.length}</strong> of{" "}
+              {GALLERY_PHOTOS.length} photos
+              {activeFilter !== "all" && (
+                <>
+                  {" "}
+                  in <strong className="text-brown-950">{activeTabLabel}</strong>
+                </>
+              )}
+            </span>
+          </div>
+          {activeFilter !== "all" && (
             <button
-              key={tab.id}
-              onClick={() => setActiveFilter(tab.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                isActive
-                  ? "bg-brown-950 text-white shadow-xs"
-                  : "bg-cream-soft border border-brown-900/10 text-brown-800 hover:bg-brown-900/5 hover:text-brown-950"
-              }`}
+              type="button"
+              onClick={() => handleFilterChange("all")}
+              className="text-xs font-semibold text-brown-800 hover:text-brown-950 underline underline-offset-4 cursor-pointer"
             >
-              {tab.label}
+              Show all
             </button>
-          );
-        })}
+          )}
+        </div>
       </div>
 
-      {/* Masonry-Style Responsive Grid */}
-      <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <AnimatePresence>
+      {/* Responsive Gallery Grid */}
+      <motion.div
+        layout
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+      >
+        <AnimatePresence mode="popLayout">
           {filteredPhotos.map((photo, idx) => (
-            <motion.div
+            <motion.button
+              type="button"
               layout
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+              exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25 }}
               key={photo.src}
               onClick={() => handleOpenLightbox(idx)}
-              className="group relative bg-cream-soft rounded-2xl overflow-hidden border border-brown-900/10 shadow-xs hover:shadow-md cursor-pointer aspect-4/3"
+              aria-label={`View photo: ${photo.title}`}
+              className="group relative text-left bg-brown-950 rounded-2xl overflow-hidden border border-brown-900/15 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 cursor-pointer aspect-[4/3] focus:outline-none focus-visible:ring-2 focus-visible:ring-brown-900 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
               />
 
-              {/* Gradient Overlay & Metadata */}
-              <div className="absolute inset-0 bg-gradient-to-t from-brown-950/85 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-gold-400 font-bold">
+              {/* Multi-stop Scrim & High-Contrast Caption */}
+              <div className="absolute inset-0 bg-gradient-to-t from-brown-950/92 via-brown-950/40 via-45% to-transparent flex flex-col justify-end p-4 sm:p-5">
+                <span className="self-start text-[10px] font-mono uppercase tracking-[0.14em] font-semibold text-gold-600 bg-brown-950/75 backdrop-blur-xs border border-gold-600/30 px-2 py-0.5 rounded-md mb-1.5 drop-shadow-xs">
                   {photo.categoryLabel}
                 </span>
-                <h3 className="font-serif text-sm font-bold text-white group-hover:text-gold-200 transition-colors">
+                <h3 className="font-serif text-[15px] leading-snug font-semibold text-cream-soft group-hover:text-gold-600 transition-colors drop-shadow-sm">
                   {photo.title}
                 </h3>
               </div>
 
-              <div className="absolute top-3 right-3 p-2 rounded-xl bg-brown-950/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-3 right-3 p-2 rounded-xl bg-brown-950/75 backdrop-blur-xs border border-gold-600/30 text-gold-600 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-all duration-200 shadow-sm">
                 <Maximize2 className="h-3.5 w-3.5" />
               </div>
-            </motion.div>
+            </motion.button>
           ))}
         </AnimatePresence>
       </motion.div>
 
       {/* Lightbox Modal */}
       <AnimatePresence>
-        {selectedPhotoIndex !== null && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brown-950/90 backdrop-blur-md">
+        {currentPhoto && selectedPhotoIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={handleCloseLightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-label={currentPhoto.title}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-brown-950/92 backdrop-blur-md"
+          >
             <button
-              onClick={() => setSelectedPhotoIndex(null)}
-              className="absolute top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleCloseLightbox();
+              }}
+              className="absolute top-4 right-4 p-2.5 rounded-full bg-cream-soft/15 hover:bg-cream-soft/25 border border-cream-soft/20 text-cream-soft transition-colors cursor-pointer z-50"
               aria-label="Close photo viewer"
             >
-              <X className="h-6 w-6" />
+              <X className="h-5 w-5" />
             </button>
 
             <button
-              onClick={handlePrevPhoto}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePrevPhoto();
+              }}
+              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-full bg-brown-950/80 hover:bg-gold-700 border border-gold-600/35 text-cream-soft hover:text-brown-950 transition-colors cursor-pointer z-50 shadow-lg"
               aria-label="Previous photo"
             >
-              <ChevronLeft className="h-6 w-6" />
+              <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
             </button>
 
             <button
-              onClick={handleNextPhoto}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer z-50"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleNextPhoto();
+              }}
+              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-2.5 sm:p-3 rounded-full bg-brown-950/80 hover:bg-gold-700 border border-gold-600/35 text-cream-soft hover:text-brown-950 transition-colors cursor-pointer z-50 shadow-lg"
               aria-label="Next photo"
             >
-              <ChevronRight className="h-6 w-6" />
+              <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
             </button>
 
-            <div className="relative max-w-4xl max-h-[85vh] w-full h-[70vh] flex flex-col items-center justify-center">
-              <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
+            <motion.div
+              key={currentPhoto.src}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl w-full flex flex-col items-center justify-center gap-4"
+            >
+              <div className="relative w-full h-[65vh] sm:h-[72vh] rounded-2xl overflow-hidden bg-brown-950/60 border border-gold-600/20 shadow-2xl">
                 <Image
-                  src={filteredPhotos[selectedPhotoIndex].src}
-                  alt={filteredPhotos[selectedPhotoIndex].alt}
+                  src={currentPhoto.src}
+                  alt={currentPhoto.alt}
                   fill
                   sizes="100vw"
                   className="object-contain"
@@ -384,17 +496,22 @@ export default function GalleryClient() {
                 />
               </div>
 
-              <div className="mt-4 text-center text-white">
-                <p className="font-serif text-lg font-bold">
-                  {filteredPhotos[selectedPhotoIndex].title}
+              <div className="text-center max-w-2xl px-4 space-y-1.5">
+                <div className="inline-flex items-center gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] font-semibold text-gold-600 bg-gold-600/15 border border-gold-600/30 px-2.5 py-0.5 rounded-full">
+                    {currentPhoto.categoryLabel}
+                  </span>
+                  <span className="text-[11px] font-mono text-cream-soft/75">
+                    {selectedPhotoIndex + 1} / {filteredPhotos.length}
+                  </span>
+                </div>
+                <p className="font-serif text-lg sm:text-xl font-semibold text-cream-soft">
+                  {currentPhoto.title}
                 </p>
-                <p className="text-xs text-cream-soft/70">
-                  {filteredPhotos[selectedPhotoIndex].categoryLabel} • {selectedPhotoIndex + 1} of{" "}
-                  {filteredPhotos.length}
-                </p>
+                <p className="text-xs text-cream-soft/75">{currentPhoto.alt}</p>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

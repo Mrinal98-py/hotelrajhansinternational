@@ -69,14 +69,21 @@ export default function GalleryPage() {
               Guaranteed availability, lowest price assurance, and instant room reservation.
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/booking"
-              className="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-brown-950 font-bold text-xs uppercase tracking-wider shadow-sm transition-all inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-gold-600 hover:bg-gold-700 text-brown-950 font-bold text-xs uppercase tracking-wider shadow-sm transition-colors inline-flex items-center gap-2"
             >
               <CalendarCheck className="h-4 w-4" />
-              <span>Book Your Room</span>
+              <span>Book Now</span>
             </Link>
+            <a
+              href={`tel:${HOTEL_INFO.telephone}`}
+              className="px-5 py-3 rounded-xl border border-gold-600/40 text-cream-soft hover:bg-gold-600/15 font-semibold text-xs transition-colors inline-flex items-center gap-2"
+            >
+              <Phone className="h-3.5 w-3.5 text-gold-600" />
+              <span>Call Front Desk</span>
+            </a>
           </div>
         </div>
       </section>

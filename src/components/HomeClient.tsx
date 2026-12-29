@@ -340,7 +340,7 @@ export default function HomeClient() {
       <SiteHeader />
 
       {/* 2. Fullscreen Hero Section */}
-      <section aria-label="Hero Showcase" className="relative h-screen w-full overflow-visible bg-cream flex flex-col justify-center">
+      <section aria-label="Hero Showcase" className="relative min-h-[calc(100svh-4rem)] md:h-screen w-full overflow-visible bg-cream flex flex-col justify-center py-10 md:py-0">
         {/* Slideshow */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <AnimatePresence>
@@ -367,7 +367,7 @@ export default function HomeClient() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-16 flex flex-col items-center text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full pt-2 md:pt-16 flex flex-col items-center text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -418,7 +418,7 @@ export default function HomeClient() {
         </div>
 
         {/* 3. Luxury Booking Widget with Dedicated URL Navigation */}
-        <div className="relative md:absolute bottom-0 left-0 right-0 z-20 w-full md:transform md:translate-y-1/2 px-4 md:px-6 mt-12 md:mt-0">
+        <div className="relative md:absolute bottom-0 left-0 right-0 z-20 w-full md:transform md:translate-y-1/2 px-4 md:px-6 mt-8 md:mt-0">
           <div className="max-w-6xl mx-auto glass-panel rounded-lg shadow-2xl p-5 border border-gold-400/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div>
               <label className="block text-[10px] font-medium uppercase tracking-widest text-gold-200/80 mb-2">Check-In</label>
@@ -463,11 +463,11 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* Spacer for Booking Widget overflow */}
-      <div className="h-24 bg-cream" />
+      {/* Spacer for Booking Widget overflow (desktop only) */}
+      <div className="hidden md:block h-24 bg-cream" />
 
       {/* 4. About Hotel Section */}
-      <section id="about" className="py-24 bg-cream relative overflow-hidden">
+      <section id="about" className="py-12 md:py-24 bg-cream relative overflow-hidden">
         <div className="max-w-3xl mx-auto px-6 md:px-12 space-y-6">
             <div className="space-y-2">
               <span className="text-gold-400 text-xs uppercase tracking-[0.3em] font-medium block">
